@@ -1,0 +1,11 @@
+# Local course material and project instructions
+*.[pP][pP][tT][xX]
+/AGENTS.md
+/频域图像增强方案.md
+
+# Python environment, caches, and temporary files
+/.venv/
+__pycache__/
+*.py[cod]
+*.tmp
+~$*

@@ -1,0 +1,85 @@
+paths:
+  pptx_path: "DIP-Exp03-04 频域图像增强-混合图像-上机.pptx"
+  data_dir: "data"
+  output_dir: "outputs"
+
+datasets:
+  primary:
+    name: "elephant_leopard"
+    img_low: "data/course_pairs/elephant_leopard/low_elephant.png"
+    img_high: "data/course_pairs/elephant_leopard/high_leopard.png"
+    cutoff_low_ci: 10.0
+    cutoff_high_ci: 18.0
+    roi_box: [0.38, 0.25, 0.22, 0.26]       # [x_ratio, y_ratio, w_ratio, h_ratio]
+    dwt_level: 3
+  secondary:
+    name: "dog_cat"
+    img_low: "data/course_pairs/dog_cat/low_dog.png"
+    img_high: "data/course_pairs/dog_cat/high_cat.png"
+    cutoff_low_ci: 10.0
+    cutoff_high_ci: 18.0
+    roi_box: [0.22, 0.34, 0.56, 0.28]       # 覆盖双眼鼻梁区域
+    dwt_level: 3
+  synthetic:
+    name: "synthetic_bench"
+    img_low: "data/synthetic_bench/low_synth.png"
+    img_high: "data/synthetic_bench/high_synth.png"
+    cutoff_low_ci: 16.0
+    cutoff_high_ci: 24.0
+    roi_box: [0.35, 0.35, 0.30, 0.30]
+    step_profile_row: 256
+    dwt_level: 4
+
+image:
+  target_size: null                         # 课程图保持原生干净比例，不强制拉伸
+  padding_mode: "reflect"                   # "reflect" | "zero" | "none"
+
+default_params:
+  alpha: 1.0
+  beta: 1.0
+  butterworth_order: 2
+  color_mode: "color_gray"                  # "gray_gray" | "color_gray" | "color_color" | "gray_color"
+
+experiments:
+  exp1_algorithms: ["gaussian", "ideal", "butterworth"]
+  exp2_butterworth_orders: [1, 2, 3, 5, 10]
+  exp3_cutoff_pairs:
+    - name: "overlap_18_10"
+      low: 18.0
+      high: 10.0
+    - name: "symmetric_14_14"
+      low: 14.0
+      high: 14.0
+    - name: "gap_10_18"
+      low: 10.0
+      high: 18.0
+    - name: "wide_gap_8_16"
+      low: 8.0
+      high: 16.0
+    - name: "ppt_nominal_16_24"
+      low: 16.0
+      high: 24.0
+  exp3_grid_low: [6.0, 8.0, 10.0, 12.0, 16.0]
+  exp3_grid_high: [12.0, 16.0, 18.0, 20.0, 24.0]
+  exp3_beta_values: [0.6, 0.8, 1.0, 1.2, 1.5]
+  exp4_color_modes: ["gray_gray", "color_gray", "color_color", "gray_color"]
+  exp5_dwt_configs:
+    - wavelet: "bior4.4"
+      subband_mode: "gap"
+    - wavelet: "bior4.4"
+      subband_mode: "all"
+    - wavelet: "db4"
+      subband_mode: "gap"
+  exp6_padding_modes: ["none", "zero", "reflect"]
+  exp7_misalignment:
+    pts_eye_ref: [[73.0, 96.0], [139.0, 96.0]]   # dog_cat 对齐图名义双眼坐标
+    dx: 12.0
+    dy: -8.0
+    angle_deg: 6.0
+    scale: 1.06
+
+visualization:
+  dpi: 300
+  pyramid_scales: [1.0, 0.5, 0.25, 0.125, 0.0625]
+  runtime_warmup: 3
+  runtime_repeats: 20
