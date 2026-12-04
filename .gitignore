@@ -9,3 +9,6 @@ __pycache__/
 *.py[cod]
 *.tmp
 ~$*
+
+# Synthetic demo output
+/outputs/demo/

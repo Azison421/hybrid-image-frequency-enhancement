@@ -1,0 +1,4 @@
+experiment,dataset,case,state,interior_border_px,interior_width_px,interior_height_px,source_luma_mae,source_luma_ssim,hybrid_luma_mae,hybrid_luma_ssim
+7,dog_cat,original,original,32,148,124,0,1,0,1
+7,dog_cat,misaligned,misaligned,32,148,124,0.0944388778,0.2749314546,0.02903987755,0.6332441365
+7,dog_cat,recovered,recovered,32,148,124,0.007301482286,0.973691795,0.006940842868,0.9695558367

@@ -1,0 +1,13 @@
+experiment,dataset,case,algorithm,padding_mode,border_px,border_low_mean,border_low_drop,border_high_abs_mean,border_mae_vs_reflect
+6,elephant_leopard,gaussian_none,gaussian,none,8,0.5772369475,0.001697568512,0.01942913879,0.03390861684
+6,elephant_leopard,gaussian_zero,gaussian,zero,8,0.4792818677,0.09965264834,0.04846504854,0.05752451449
+6,elephant_leopard,gaussian_reflect,gaussian,reflect,8,0.5772425129,0.00169200306,0.01055404552,0
+6,elephant_leopard,ideal_none,ideal,none,8,0.5777985738,0.001135942149,0.0260173446,0.04522402762
+6,elephant_leopard,ideal_zero,ideal,zero,8,0.4744325445,0.1045019715,0.06604031087,0.08048533933
+6,elephant_leopard,ideal_reflect,ideal,reflect,8,0.5778317557,0.001102760287,0.01507908636,0
+6,synthetic_bench,gaussian_none,gaussian,none,8,0.7927451143,-9.571926585e-10,0.02712446615,0.02372893982
+6,synthetic_bench,gaussian_zero,gaussian,zero,8,0.6018513142,0.1908937991,0.04578941136,0.1467497234
+6,synthetic_bench,gaussian_reflect,gaussian,reflect,8,0.7927450943,1.90662427e-08,0.001841486078,0
+6,synthetic_bench,ideal_none,ideal,none,8,0.7927440523,1.06107207e-06,0.03604956874,0.03247179247
+6,synthetic_bench,ideal_zero,ideal,zero,8,0.5801877868,0.2125573266,0.05373868824,0.1639954566
+6,synthetic_bench,ideal_reflect,ideal,reflect,8,0.792744745,3.68382427e-07,0.01054659241,0
